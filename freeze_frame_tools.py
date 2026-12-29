@@ -1,8 +1,8 @@
 """
-Script Name: Freeze Frame Tools
-Script Version: 1.0.0
+Script Name: flame_freeze_frame_tools
+Script Version: 1.0.1
 Flame Version: 2026.2
-Written by: Gordon
+Written by: Gordon Fischer
 elbfischer.net/compositing
 Creation Date: 04.02.26
 Update Date: 12.29.26
@@ -21,10 +21,14 @@ Right-click in Media Panel -> Freeze Frame Tools -> 2 - Start Decode
 Right-click in Media Panel -> Freeze Frame Tools -> 3 - Import Result
 
 Updates:
+v1.0.1 12.29.26
+- Renamed main script to match the repository name.
+- Replaced eval() with ast.literal_eval() when reading the state file.
 v1.0.0 12.29.26
 - Initial release.
 """
 
+import ast
 import os
 import re
 import glob
@@ -32,7 +36,7 @@ import subprocess
 import flame
 
 SCRIPT_NAME = 'Freeze Frame Tools'
-SCRIPT_VERSION = '1.0.0'
+SCRIPT_VERSION = '1.0.1'
 
 MSE_THRESHOLD = 0.5
 FFMPEG = None
