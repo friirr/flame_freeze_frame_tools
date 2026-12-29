@@ -380,7 +380,7 @@ def import_freeze_result(selection):
     duplicate_count = int(state.get('duplicate_count', '0'))
 
     try:
-        dup_frames_0based = eval(state.get('duplicate_frames_0based', '[]'))
+        dup_frames_0based = ast.literal_eval(state.get('duplicate_frames_0based', '[]'))
     except Exception:
         flame.messages.show_in_console(f'[{SCRIPT_NAME}] Could not parse state.', 'error', 5)
         return
